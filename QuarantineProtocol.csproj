@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>QuarantineProtocol</AssemblyName>
+    <RootNamespace>QuarantineProtocol</RootNamespace>
+    <GameDir Condition="'$(GameDir)' == ''">F:\SteamLibrary\steamapps\common\Probably Stolen</GameDir>
+    <OutputPath>$(MSBuildProjectDirectory)\build\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameDir)\Probably Stolen_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameDir)\Probably Stolen_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)\Probably Stolen_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)\Probably Stolen_Data\Managed\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(GameDir)\Probably Stolen_Data\Managed\Assembly-CSharp.dll')"
+           Text="Game assemblies not found. Set GameDir to the Probably Stolen install folder." />
+  </Target>
+
+  <Target Name="PackageMod" AfterTargets="Build">
+    <PropertyGroup>
+      <PackageDir>$(MSBuildProjectDirectory)\dist\QuarantineProtocol</PackageDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(PackageDir);$(PackageDir)\Textures\Items;$(PackageDir)\Textures" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\manifest.xml" DestinationFolder="$(PackageDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PackageDir)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\Textures\Items\respirator.png;$(MSBuildProjectDirectory)\Textures\Items\screening_kit.png;$(MSBuildProjectDirectory)\Textures\Items\vaccine_cooler.png;$(MSBuildProjectDirectory)\Textures\Items\antiseptic.png;$(MSBuildProjectDirectory)\Textures\Items\medical_pack.png;$(MSBuildProjectDirectory)\Textures\Items\air_filter.png"
+          DestinationFolder="$(PackageDir)\Textures\Items" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\Textures\quarantine_hub_card.png" DestinationFolder="$(PackageDir)\Textures" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\README.md" DestinationFolder="$(PackageDir)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\CONTENT_DESIGN.md" DestinationFolder="$(PackageDir)" />
+  </Target>
+</Project>

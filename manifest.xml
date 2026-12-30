@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>quarantine_protocol</ID>
+  <Name>封舱期：医疗短缺</Name>
+  <Author>Codex + 玩家</Author>
+  <ModVersion>0.5.0</ModVersion>
+  <Description>加入疫情主题医疗物资、隔离医疗点人物、固定周二医疗品商人，以及影响空间站补货的事件。</Description>
+  <GameVersions>
+    <Version>1.0</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>QuarantineProtocol.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>
